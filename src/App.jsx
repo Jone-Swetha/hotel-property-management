@@ -2,6 +2,9 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
+// Deployed backend URL
+const API_BASE_URL = "https://hotel-property-backend.onrender.com";
+
 function App() {
 
   // Hotel Details
@@ -49,15 +52,13 @@ function App() {
       setHotelError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/hotels"
+        `${API_BASE_URL}/api/hotels`
       );
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to fetch hotels."
-        );
+        throw new Error(data.message || "Failed to fetch hotels.");
       }
 
       setHotels(data);
@@ -113,22 +114,19 @@ function App() {
   const handleEditHotel = async (id) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/hotels/${id}`
+        `${API_BASE_URL}/api/hotels/${id}`
       );
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Unable to load hotel details."
-        );
+        throw new Error(data.message || "Unable to load hotel details.");
       }
 
       setHotel(data.hotelDetails);
       setRooms(data.roomDetails);
       setEditingHotelId(data.hotelDetails.id);
 
-      // Scroll to registration form
       window.scrollTo({
         top: 0,
         behavior: "smooth"
@@ -162,9 +160,7 @@ function App() {
 
     setRooms((previousRooms) =>
       previousRooms.map((room) =>
-        room.id === id
-          ? { ...room, [name]: value }
-          : room
+        room.id === id ? { ...room, [name]: value } : room
       )
     );
   };
@@ -182,10 +178,7 @@ function App() {
       roomNumbers: ""
     };
 
-    setRooms((previousRooms) => [
-      ...previousRooms,
-      newRoom
-    ]);
+    setRooms((previousRooms) => [...previousRooms, newRoom]);
   };
 
   // Remove Room
@@ -208,8 +201,8 @@ function App() {
       const isEditing = editingHotelId !== null;
 
       const url = isEditing
-        ? `http://localhost:5000/api/hotels/${editingHotelId}`
-        : "http://localhost:5000/api/hotels";
+        ? `${API_BASE_URL}/api/hotels/${editingHotelId}`
+        : `${API_BASE_URL}/api/hotels`;
 
       const response = await fetch(url, {
         method: isEditing ? "PUT" : "POST",
@@ -222,19 +215,13 @@ function App() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.message || "Failed to save hotel."
-        );
+        throw new Error(result.message || "Failed to save hotel.");
       }
 
       alert(result.message);
-
       console.log("Response:", result);
 
-      // Refresh registered hotels
       await fetchHotels();
-
-      // Clear form after successful save/update
       resetForm();
 
     } catch (error) {
@@ -245,7 +232,6 @@ function App() {
 
   // Delete Hotel
   const handleDeleteHotel = async (id) => {
-
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this hotel and its room details?"
     );
@@ -256,7 +242,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/hotels/${id}`,
+        `${API_BASE_URL}/api/hotels/${id}`,
         {
           method: "DELETE"
         }
@@ -265,20 +251,15 @@ function App() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.message || "Failed to delete hotel."
-        );
+        throw new Error(result.message || "Failed to delete hotel.");
       }
 
       alert(result.message);
 
-      // If the deleted hotel is currently being edited,
-      // clear the form
       if (editingHotelId === id) {
         resetForm();
       }
 
-      // Refresh registered hotels
       await fetchHotels();
 
     } catch (error) {
@@ -293,9 +274,7 @@ function App() {
       {/* Page Header */}
       <div className="page-header">
         <h2>
-          {editingHotelId
-            ? "Edit Property"
-            : "Onboard New Property"}
+          {editingHotelId ? "Edit Property" : "Onboard New Property"}
         </h2>
       </div>
 
@@ -309,13 +288,8 @@ function App() {
 
             <div className="action-buttons">
 
-              <button
-                type="submit"
-                className="save-button"
-              >
-                {editingHotelId
-                  ? "Update Hotel"
-                  : "Save"}
+              <button type="submit" className="save-button">
+                {editingHotelId ? "Update Hotel" : "Save"}
               </button>
 
               {editingHotelId && (
@@ -482,7 +456,6 @@ function App() {
           <div className="table-wrapper">
 
             <table>
-
               <thead>
                 <tr>
                   <th>Name <span>*</span></th>
@@ -497,9 +470,7 @@ function App() {
               </thead>
 
               <tbody>
-
                 {rooms.map((room) => (
-
                   <tr key={room.id}>
 
                     <td data-label="Name">
@@ -508,9 +479,7 @@ function App() {
                         name="name"
                         placeholder="e.g. Deluxe"
                         value={room.name}
-                        onChange={(e) =>
-                          handleRoomChange(room.id, e)
-                        }
+                        onChange={(e) => handleRoomChange(room.id, e)}
                         required
                       />
                     </td>
@@ -522,9 +491,7 @@ function App() {
                         min="1"
                         placeholder="e.g. 5"
                         value={room.numberOfRooms}
-                        onChange={(e) =>
-                          handleRoomChange(room.id, e)
-                        }
+                        onChange={(e) => handleRoomChange(room.id, e)}
                         required
                       />
                     </td>
@@ -536,9 +503,7 @@ function App() {
                         min="1"
                         placeholder="e.g. 2"
                         value={room.maxGuests}
-                        onChange={(e) =>
-                          handleRoomChange(room.id, e)
-                        }
+                        onChange={(e) => handleRoomChange(room.id, e)}
                         required
                       />
                     </td>
@@ -547,9 +512,7 @@ function App() {
                       <select
                         name="rateType"
                         value={room.rateType}
-                        onChange={(e) =>
-                          handleRoomChange(room.id, e)
-                        }
+                        onChange={(e) => handleRoomChange(room.id, e)}
                       >
                         <option>Rooms Only (EP)</option>
                         <option>Bed and Breakfast (CP)</option>
@@ -565,9 +528,7 @@ function App() {
                         min="0"
                         placeholder="e.g. 1500"
                         value={room.rate}
-                        onChange={(e) =>
-                          handleRoomChange(room.id, e)
-                        }
+                        onChange={(e) => handleRoomChange(room.id, e)}
                         required
                       />
                     </td>
@@ -579,9 +540,7 @@ function App() {
                         min="0"
                         placeholder="e.g. 500"
                         value={room.extraAdultRate}
-                        onChange={(e) =>
-                          handleRoomChange(room.id, e)
-                        }
+                        onChange={(e) => handleRoomChange(room.id, e)}
                       />
                     </td>
 
@@ -591,9 +550,7 @@ function App() {
                         name="roomNumbers"
                         placeholder="e.g. 101-105"
                         value={room.roomNumbers}
-                        onChange={(e) =>
-                          handleRoomChange(room.id, e)
-                        }
+                        onChange={(e) => handleRoomChange(room.id, e)}
                       />
                     </td>
 
@@ -613,9 +570,7 @@ function App() {
                           <button
                             type="button"
                             className="remove-button"
-                            onClick={() =>
-                              removeRoom(room.id)
-                            }
+                            onClick={() => removeRoom(room.id)}
                             title="Remove Room"
                           >
                             -
@@ -626,11 +581,8 @@ function App() {
                     </td>
 
                   </tr>
-
                 ))}
-
               </tbody>
-
             </table>
 
           </div>
@@ -643,28 +595,20 @@ function App() {
 
         <h2>Registered Hotels</h2>
 
-        {loadingHotels && (
-          <p>Loading hotels...</p>
-        )}
+        {loadingHotels && <p>Loading hotels...</p>}
 
         {hotelError && (
-          <p className="error-message">
-            {hotelError}
-          </p>
+          <p className="error-message">{hotelError}</p>
         )}
 
-        {!loadingHotels &&
-          !hotelError &&
-          hotels.length === 0 && (
-            <p>No hotels registered yet.</p>
-          )}
+        {!loadingHotels && !hotelError && hotels.length === 0 && (
+          <p>No hotels registered yet.</p>
+        )}
 
         {hotels.length > 0 && (
-
           <div className="hotel-table-container">
 
             <table className="hotel-table">
-
               <thead>
                 <tr>
                   <th>Hotel Name</th>
@@ -677,41 +621,22 @@ function App() {
               </thead>
 
               <tbody>
-
                 {hotels.map((hotel) => (
-
                   <tr key={hotel.id}>
 
-                    <td data-label="Hotel Name">
-                      {hotel.name}
-                    </td>
-
-                    <td data-label="City">
-                      {hotel.city}
-                    </td>
-
-                    <td data-label="Country">
-                      {hotel.country}
-                    </td>
-
-                    <td data-label="Mobile">
-                      {hotel.mobile}
-                    </td>
-
-                    <td data-label="Email">
-                      {hotel.email}
-                    </td>
+                    <td data-label="Hotel Name">{hotel.name}</td>
+                    <td data-label="City">{hotel.city}</td>
+                    <td data-label="Country">{hotel.country}</td>
+                    <td data-label="Mobile">{hotel.mobile}</td>
+                    <td data-label="Email">{hotel.email}</td>
 
                     <td data-label="Action">
-
                       <div className="action-buttons">
 
                         <button
                           type="button"
                           className="edit-button"
-                          onClick={() =>
-                            handleEditHotel(hotel.id)
-                          }
+                          onClick={() => handleEditHotel(hotel.id)}
                         >
                           Edit
                         </button>
@@ -719,23 +644,17 @@ function App() {
                         <button
                           type="button"
                           className="delete-button"
-                          onClick={() =>
-                            handleDeleteHotel(hotel.id)
-                          }
+                          onClick={() => handleDeleteHotel(hotel.id)}
                         >
                           Delete
                         </button>
 
                       </div>
-
                     </td>
 
                   </tr>
-
                 ))}
-
               </tbody>
-
             </table>
 
           </div>

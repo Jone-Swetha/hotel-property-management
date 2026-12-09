@@ -247,10 +247,25 @@ body {
   background: #b52d2d;
 }
 
+/* CANCEL EDIT BUTTON */
+
+.section-header .remove-button {
+  width: auto;
+  height: auto;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+/* ERROR MESSAGE */
+
+.error-message {
+  color: #dc2626;
+}
+
 /* TABLET VIEW */
 
 @media (max-width: 900px) {
-
   .hotel-grid {
     grid-template-columns: 1fr;
   }
@@ -258,13 +273,11 @@ body {
   .form-group {
     grid-template-columns: 35% 65%;
   }
-
 }
 
 /* MOBILE VIEW - ROOM CARDS */
 
 @media screen and (max-width: 600px) {
-
   .page-container {
     padding: 8px;
   }
@@ -291,8 +304,6 @@ body {
     margin-top: 5px;
   }
 
-  /* Remove table layout */
-
   .table-wrapper {
     padding: 10px;
     overflow: visible;
@@ -316,7 +327,7 @@ body {
     width: 100%;
   }
 
-  /* Individual room card */
+  /* INDIVIDUAL ROOM CARD */
 
   .room-section tbody tr {
     display: block;
@@ -328,7 +339,7 @@ body {
     background: white;
   }
 
-  /* Label and input layout */
+  /* LABEL AND INPUT LAYOUT */
 
   .room-section tbody td {
     display: grid;
@@ -350,7 +361,7 @@ body {
     overflow-wrap: break-word;
   }
 
-  /* Mobile inputs */
+  /* MOBILE INPUTS */
 
   .room-section tbody td input,
   .room-section tbody td select {
@@ -374,150 +385,5 @@ body {
   .remove-button {
     width: 32px;
     height: 32px;
-  }
-
-}
-
-.registered-hotels {
-  width: 100%;
-  margin-top: 35px;
-  padding: 25px;
-  background: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-}
-
-.registered-hotels h2 {
-  margin-bottom: 20px;
-  color: #222;
-  font-size: 22px;
-}
-
-.hotel-table-container {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.hotel-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.hotel-table th,
-.hotel-table td {
-  padding: 14px;
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.hotel-table th {
-  background: #f4f6f8;
-  font-weight: 600;
-}
-
-.hotel-table td {
-  color: #444;
-}
-
-.error-message {
-  color: #dc2626;
-}
-
-@media screen and (max-width: 600px) {
-
-  .registered-hotels {
-    padding: 15px;
-  }
-
-  .hotel-table thead {
-    display: none;
-  }
-
-  .hotel-table,
-  .hotel-table tbody,
-  .hotel-table tr,
-  .hotel-table td {
-    display: block;
-    width: 100%;
-  }
-
-  .hotel-table tr {
-    margin-bottom: 15px;
-    padding: 10px;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
-  }
-
-  .hotel-table td {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 5px;
-  }
-
-  .hotel-table td::before {
-    content: attr(data-label);
-    font-weight: 600;
-    color: #222;
-  }
-
-}
-
-/* EDIT AND DELETE HOTEL BUTTONS */
-
-.registered-hotels .action-buttons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.edit-button,
-.delete-button {
-  padding: 8px 14px;
-  border: none;
-  border-radius: 4px;
-  color: white;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.edit-button {
-  background: #337eb5;
-}
-
-.edit-button:hover {
-  background: #24628f;
-}
-
-.delete-button {
-  background: #dc4545;
-}
-
-.delete-button:hover {
-  background: #b52d2d;
-}
-
-/* CANCEL EDIT BUTTON */
-
-.section-header .remove-button {
-  width: auto;
-  height: auto;
-  padding: 9px 14px;
-  font-size: 13px;
-  font-weight: normal;
-}
-
-/* MOBILE BUTTONS */
-
-@media screen and (max-width: 600px) {
-  .registered-hotels .action-buttons {
-    justify-content: flex-start;
-  }
-
-  .edit-button,
-  .delete-button {
-    padding: 8px 12px;
   }
 }

@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import "./App.css";
 
 // Deployed backend URL
@@ -37,47 +37,10 @@ function App() {
     }
   ]);
 
-  // Registered Hotels
-  const [hotels, setHotels] = useState([]);
-  const [loadingHotels, setLoadingHotels] = useState(false);
-  const [hotelError, setHotelError] = useState("");
-
   // Edit Mode
   const [editingHotelId, setEditingHotelId] = useState(null);
 
-  // Fetch all hotels
-  const fetchHotels = async () => {
-    try {
-      setLoadingHotels(true);
-      setHotelError("");
-
-      const response = await fetch(
-        `${API_BASE_URL}/api/hotels`
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to fetch hotels.");
-      }
-
-      setHotels(data);
-
-    } catch (error) {
-      console.error("Error fetching hotels:", error.message);
-      setHotelError(error.message);
-
-    } finally {
-      setLoadingHotels(false);
-    }
-  };
-
-  // Load hotels when page opens
-  useEffect(() => {
-    fetchHotels();
-  }, []);
-
-  // Reset form
+  // Reset Form
   const resetForm = () => {
     setHotel({
       property: "",
@@ -221,7 +184,6 @@ function App() {
       alert(result.message);
       console.log("Response:", result);
 
-      await fetchHotels();
       resetForm();
 
     } catch (error) {
@@ -259,8 +221,6 @@ function App() {
       if (editingHotelId === id) {
         resetForm();
       }
-
-      await fetchHotels();
 
     } catch (error) {
       console.error("Delete error:", error.message);
@@ -589,78 +549,6 @@ function App() {
         </div>
 
       </form>
-
-      {/* REGISTERED HOTELS SECTION */}
-      <section className="registered-hotels">
-
-        <h2>Registered Hotels</h2>
-
-        {loadingHotels && <p>Loading hotels...</p>}
-
-        {hotelError && (
-          <p className="error-message">{hotelError}</p>
-        )}
-
-        {!loadingHotels && !hotelError && hotels.length === 0 && (
-          <p>No hotels registered yet.</p>
-        )}
-
-        {hotels.length > 0 && (
-          <div className="hotel-table-container">
-
-            <table className="hotel-table">
-              <thead>
-                <tr>
-                  <th>Hotel Name</th>
-                  <th>City</th>
-                  <th>Country</th>
-                  <th>Mobile</th>
-                  <th>Email</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {hotels.map((hotel) => (
-                  <tr key={hotel.id}>
-
-                    <td data-label="Hotel Name">{hotel.name}</td>
-                    <td data-label="City">{hotel.city}</td>
-                    <td data-label="Country">{hotel.country}</td>
-                    <td data-label="Mobile">{hotel.mobile}</td>
-                    <td data-label="Email">{hotel.email}</td>
-
-                    <td data-label="Action">
-                      <div className="action-buttons">
-
-                        <button
-                          type="button"
-                          className="edit-button"
-                          onClick={() => handleEditHotel(hotel.id)}
-                        >
-                          Edit
-                        </button>
-
-                        <button
-                          type="button"
-                          className="delete-button"
-                          onClick={() => handleDeleteHotel(hotel.id)}
-                        >
-                          Delete
-                        </button>
-
-                      </div>
-                    </td>
-
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-
-          </div>
-        )}
-
-      </section>
 
     </div>
   );
